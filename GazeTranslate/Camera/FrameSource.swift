@@ -1,6 +1,12 @@
-/// The placeholder information a frame exposes in Milestone 0.
+/// A sample preview and, when available, the fixture's recorded detections.
 struct Frame: Equatable, Sendable {
     let previewText: String
+    let attentionSample: AttentionSample?
+
+    init(previewText: String, attentionSample: AttentionSample? = nil) {
+        self.previewText = previewText
+        self.attentionSample = attentionSample
+    }
 }
 
 protocol FrameSource: Sendable {

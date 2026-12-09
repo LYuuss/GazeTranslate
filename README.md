@@ -6,7 +6,7 @@ GazeTranslate is an experimental iOS companion app for Meta smart glasses. Its g
 
 The central challenge is **when to translate**, not merely **how to translate**.
 
-**Milestone 0** provides a SwiftUI session shell that runs from an in-memory sample source. The preview and translation result are labeled placeholders. Development is at the proof-of-concept stage. Performance, battery life, and hardware compatibility still need measurement.
+**Milestone 1** adds a head-dwell gate and a replay of timestamped synthetic text detections. In a Debug build, the preview highlights the current candidate and shows the latest trigger time. The translation result is a labeled placeholder. Performance, battery life, and hardware compatibility still need measurement.
 
 ## Problem
 
@@ -72,7 +72,7 @@ The attention gate is deliberately named **head-dwell**, not “gaze tracking.�
 - Speech-to-speech conversation translation, multiple simultaneous regions, or a complex backend.
 - Heavy OCR/NMT models until simpler native solutions are measured and found insufficient.
 
-## Milestone 0 tools
+## Development tools
 
 | Tool or framework | Role in this project |
 | --- | --- |
@@ -108,10 +108,13 @@ GazeTranslate/
 │   │   ├── SessionView.swift       # Shows status and placeholders, handles controls and backgrounding
 │   │   └── SessionModel.swift      # Runs and cancels the frame task, updates session state
 │   ├── Camera/                     # Input adapters
-│   │   └── FrameSource.swift       # Input protocol, bounded stream, and synthetic source
+│   │   ├── FrameSource.swift       # Input protocol, preview frame, and static sample source
+│   │   └── AttentionFixtureSource.swift # Recorded rectangles and cancellable playback
 │   └── Domain/                     # Session rules independent of the UI
-│       └── SessionState.swift      # State transitions and identifiers for rejecting late events
+│       ├── AttentionGate.swift     # Candidate selection, dwell timing, and cooldown
+│       └── SessionState.swift      # State transitions, attention reset, and stale-event rejection
 ├── GazeTranslateTests/             # Files compiled into the XCTest target
+│   ├── AttentionGateTests.swift    # Deterministic gate and fixture replay tests
 │   ├── SessionStateTests.swift     # Tests session transitions and the deterministic sample
 │   └── SessionModelTests.swift     # Tests start/stop, stream cancellation, and source errors
 └── GazeTranslate.xcodeproj/        # Open this bundle in Xcode
@@ -130,8 +133,8 @@ If Stop cancels a queued session task before it runs, the task skips opening the
 Use a Mac with Xcode 16 or newer and an installed iOS 18 or newer simulator runtime. The sample session runs entirely in the simulator.
 
 1. Open `GazeTranslate.xcodeproj`, select the **GazeTranslate** scheme and an iPhone simulator, then choose **Product → Run**.
-2. Verify that the idle screen shows **Ready to start**. Tap **Start** and check for **Sample session active**, the synthetic input, and the labeled translation placeholder.
-3. Tap **Stop** and verify that the status changes to **Session stopped** and the sample clears. Tap **Start** to verify that the sample returns.
+2. Verify that the idle screen shows **Ready to start**. Tap **Start** and check for **Sample session active**, the synthetic input, and the labeled translation placeholder. In Debug, the first candidate disappears before it triggers. The overlay then highlights two candidates in sequence and reports trigger timestamps of **3,000 ms** and **5,000 ms**.
+3. Tap **Stop** and verify that the status changes to **Session stopped** and the sample and overlay clear. Tap **Start** to replay from the beginning.
 4. While the sample is active, choose **Device → Home** in Simulator. Reopen GazeTranslate and verify that the session is stopped and the sample has cleared.
 5. In Xcode, choose **Product → Test** to run the session tests.
 
@@ -153,7 +156,7 @@ xcodebuild -project GazeTranslate.xcodeproj -scheme GazeTranslate \
 
 ### Validation status
 
-All 14 checked-in XCTest cases passed using Swift 6.0.3 in Swift 5 mode on Linux in a temporary Swift package. The Swift files passed syntax parsing, the session model and its dependencies passed Swift 6 type-checking, and the Xcode project and shared scheme passed static checks. The `xcodebuild` app build, hosted tests, and manual session checks still need macOS and the iOS Simulator.
+The maintainer validated Milestone 0 in Xcode and the iOS Simulator. For Milestone 1, all 26 XCTest cases passed using Swift 6.0.3 in Swift 5 mode on Linux in a temporary Swift package. Debug and release SwiftUI source syntax, Swift 6 type-checking of the non-UI code, and static Xcode project and scheme checks also passed. The Milestone 1 app build, hosted XCTest suite, and simulator overlay walkthrough still need macOS and Xcode.
 
 ## Measurement goals (hypotheses, not promises)
 
