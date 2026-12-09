@@ -2,11 +2,11 @@
 
 > **Look at text. Understand it. Without asking.**
 
-GazeTranslate is an experimental iOS companion app for Meta smart glasses. It explores **attention-triggered translation**: when a wearer appears to dwell on written text, the app recognizes and translates it without requiring a spoken translation command or a button press.
+GazeTranslate is an experimental iOS companion app for Meta smart glasses. Its goal is **attention-triggered translation** for written text, without a spoken command or button press.
 
 The central challenge is **when to translate**, not merely **how to translate**.
 
-**Status:** early-stage personal project / proof of concept. Not a released product. No performance, battery-life, background-operation, or hardware compatibility claims have been validated by this repository yet.
+**Milestone 0** provides a SwiftUI session shell that runs from an in-memory sample source. The preview and translation result are labeled placeholders. Development is at the proof-of-concept stage. Performance, battery life, and hardware compatibility still need measurement.
 
 ## Problem
 
@@ -16,18 +16,17 @@ GazeTranslate investigates whether an inexpensive, non-invasive **head-dwell heu
 
 ## Supported hardware and output
 
-**Primary test hardware:** Ray-Ban Meta **Wayfarer (non-display model)**, generation to be confirmed on-device. Meta's Device Access Toolkit supports Ray-Ban Meta Gen 1 and Gen 2, subject to the actual model, firmware, app registration, permissions, and SDK capabilities.
+The owner's glasses are regular **Ray-Ban Meta Wayfarer** with no in-lens screen. Confirm the generation on-device before connecting them. The Meta Device Access Toolkit supports Ray-Ban Meta Gen 1 and Gen 2, subject to the model, firmware, app registration, and permissions. An in-lens overlay would need a separate adapter and compatible display hardware.
 
-**Important distinction:** regular Ray-Ban Meta Wayfarer glasses **do not contain an in-lens display**. They are **not** Meta Ray-Ban Display.
+For the Wayfarer workflow, first show the input preview and translation text in the iPhone app. Then add optional spoken French translation, with audio through the glasses subject to iOS routing tests.
 
-| Experience | Initial project target |
+| Experience | Planned MVP |
 | --- | --- |
-| Camera input | Meta glasses through the official SDK; simulated/video input during development |
+| Camera input | Meta glasses through the official SDK, with simulated input during development |
 | Translation text | iPhone screen |
-| Spoken translation | iPhone speech synthesis; optional output through glasses if iOS audio routing supports it in testing |
-| In-lens overlay | **Not supported on current Wayfarer hardware**; possible future device-specific adapter |
-| Direct eye tracking | **Not available as an established input**; never claim it works |
-| Autonomous always-on background processing | **Not assumed**; investigate and document actual iOS/SDK lifecycle restrictions |
+| Spoken translation | Optional iPhone speech synthesis, with glasses audio routing subject to on-device testing |
+| Attention signal | Head-dwell estimated from the stability and position of central text |
+| Capture lifecycle | User-started foreground sessions |
 
 ## Core idea
 
@@ -56,7 +55,7 @@ The attention gate is deliberately named **head-dwell**, not “gaze tracking.�
 ## MVP scope
 
 1. Build an iOS app with a clear Start/Stop translation session control.
-2. Support a **recorded-video/sample-frame source** from day one, so the core pipeline can be tested without connecting glasses.
+2. Use sample input for the initial session shell, then use prerecorded fixtures to test the pipeline without connecting glasses.
 3. Integrate Meta's **MockDeviceKit**, then the real Wayfarer camera, through interchangeable sources.
 4. Identify and track a single candidate text region near the center of the image.
 5. Trigger OCR only after approximately **1,500 ms** of continuous stability.
@@ -73,73 +72,88 @@ The attention gate is deliberately named **head-dwell**, not “gaze tracking.�
 - Speech-to-speech conversation translation, multiple simultaneous regions, or a complex backend.
 - Heavy OCR/NMT models until simpler native solutions are measured and found insufficient.
 
-## Technology choices (initial)
+## Milestone 0 tools
 
-| Technology | Why it is used |
+| Tool or framework | Role in this project |
 | --- | --- |
-| **Swift** | Primary programming language for the iOS app and testable domain logic. |
-| **SwiftUI** | Declarative iPhone UI for preview, session status, results, and settings. |
-| **Meta Wearables Device Access Toolkit (DAT)** | Official device integration, camera sessions, permissions, and mock device support. |
-| **Apple Vision** | Detect text regions and recognize printed text from frames. |
-| **Apple Translation** | Preferred on-device translation where language-pair/device support and model availability allow it. |
-| **AVSpeechSynthesizer** | Local text-to-speech, with audio routing verified on the actual iPhone/glasses. |
-| **XCTest / Swift Testing** | Automated logic tests; use the most appropriate test framework supported by the project. |
+| **Xcode 16+ and the iOS SDK** | Open, build, and run the two project targets. The app deployment target is iOS 18. |
+| **iOS Simulator** | Runs the app and its test host on a Mac. |
+| **Swift** | Implements the session transitions. The Swift standard library provides `Task` for cancellable work and `AsyncThrowingStream` for passing frames or source errors to the app. |
+| **SwiftUI** | Displays the app screen and observes session changes. It ships with the iOS SDK. |
+| **Observation** | The SDK's `@Observable` macro lets SwiftUI update the screen when the session model changes. |
+| **Foundation** | Supplies error descriptions for the session status. It ships with the iOS SDK. |
+| **XCTest** | Runs the automated session tests. It ships with Xcode. |
+| **xcodebuild** and **xcrun simctl** | Build and test at the command line and identify installed simulators. Both come with Xcode. |
 
-The initial iOS deployment target is **iOS 18+** to use Apple's Translation framework. Check the installed Xcode, Swift toolchain, SDK release, and actual test iPhone before locking versions. The official CameraAccess sample currently documents Xcode 26.4+, Swift 6.3+, and iOS 17.2+ for the Meta SDK; this project may require a newer iOS version than the sample because of Translation.
+The app and tests use Apple's bundled tools and frameworks. Future milestones can evaluate Meta's Device Access Toolkit (DAT) for camera integration, Vision for text detection and OCR, Translation for on-device French translation, and AVSpeechSynthesizer for optional speech. Check the current CameraAccess documentation for toolchain, SDK, and device requirements when adding DAT.
 
-**Not default dependencies:** PaddleOCR, M2M100, fastText, Core ML model conversions, or a Google Translate cloud fallback. These are exploratory options from the original proposal, not MVP requirements. Add them only after a measured, documented need and explicit approval.
+MockDeviceKit can simulate device state, permissions, and streaming in repeatable integration tests. Camera latency, battery use, audio routing, and head-dwell accuracy will still require testing with the glasses. Prerequisites for that phase include the Meta AI companion app with Developer Mode, paired glasses, and Apple signing for a physical iPhone.
 
-## Proposed project layout
+The original proposal also explored PaddleOCR, M2M100, fastText, Core ML model conversions, and a Google Translate fallback. Each would require a measured need and explicit approval before adoption.
 
-The directories below are the **target structure**, not a claim that implementation already exists:
+## Project layout
 
 ```text
 GazeTranslate/
-├── README.md                      # Public overview and setup guidance
-├── AGENTS.md                      # Project instructions for Codex
-├── CODEX_START_HERE.md            # Copy/paste first task for Codex
-├── docs/
-│   ├── ORIGINAL_SPEC_FR.md        # Unmodified original product idea
-│   ├── PRODUCT_SPEC.md            # Hardware-aware, testable MVP requirements
-│   └── ROADMAP.md                 # Ordered work and acceptance checks
-├── GazeTranslate/                 # iOS application target (created in milestone 0)
-│   ├── App/                       # Entry point, dependency composition
-│   ├── Features/                  # Screens and user interactions
-│   ├── Domain/                    # AttentionGate, models, state transitions
-│   ├── Camera/                    # FrameSource adapters: samples, mock, real SDK
-│   ├── Vision/                    # Text detection and OCR adapters
-│   ├── Translation/               # Translation abstraction and implementation
-│   ├── Speech/                    # TTS and audio-session behavior
-│   └── Support/                   # Configuration, errors, diagnostics
-├── GazeTranslateTests/            # Automated unit/integration tests
-└── GazeTranslate.xcodeproj/       # Xcode project; created by Codex on macOS
+├── README.md                       # Project overview and development guide
+├── AGENTS.md                       # Project instructions for Codex
+├── CODEX_START_HERE.md             # Original Milestone 0 brief
+├── docs/                           # Project planning
+│   ├── ORIGINAL_SPEC_FR.md          # Historical French specification
+│   ├── PRODUCT_SPEC.md              # MVP product and technical requirements
+│   └── ROADMAP.md                   # Milestone scope and acceptance checks
+├── GazeTranslate/                  # Files compiled into the iPhone app
+│   ├── App/                        # App entry point, screen, and session wiring
+│   │   ├── GazeTranslateApp.swift  # Opens the SwiftUI window with the session screen
+│   │   ├── SessionView.swift       # Shows status and placeholders, handles controls and backgrounding
+│   │   └── SessionModel.swift      # Runs and cancels the frame task, updates session state
+│   ├── Camera/                     # Input adapters
+│   │   └── FrameSource.swift       # Input protocol, bounded stream, and synthetic source
+│   └── Domain/                     # Session rules independent of the UI
+│       └── SessionState.swift      # State transitions and identifiers for rejecting late events
+├── GazeTranslateTests/             # Files compiled into the XCTest target
+│   ├── SessionStateTests.swift     # Tests session transitions and the deterministic sample
+│   └── SessionModelTests.swift     # Tests start/stop, stream cancellation, and source errors
+└── GazeTranslate.xcodeproj/        # Open this bundle in Xcode
+    ├── project.pbxproj             # Declares targets, source files, and build settings
+    └── xcshareddata/               # Project settings shared across checkouts
+        └── xcschemes/              # Shared workflows for build, run, and test
+            └── GazeTranslate.xcscheme
 ```
 
-Keep the structure proportionate to the codebase. Do **not** create empty classes or folders solely to mirror this diagram.
+The shared `GazeTranslate.xcscheme` tells Xcode which app to run and which test target to execute.
+
+If Stop cancels a queued session task before it runs, the task skips opening the source. When adding a live source, give each session a fresh, bounded stream and use its termination callback to stop the underlying producer and release capture resources.
 
 ## Getting started
 
-### Requirements
+Use a Mac with Xcode 16 or newer and an installed iOS 18 or newer simulator runtime. The sample session runs entirely in the simulator.
 
-- A Mac with a compatible installation of **Xcode** (Apple's iOS IDE and build tools).
-- An **iPhone running iOS 18+** for device testing.
-- The **Meta AI** companion app, paired Ray-Ban Meta glasses, and Developer Mode enabled in the companion app for on-device SDK testing.
-- Apple signing/development-team configuration for installation on a real iPhone.
-- **Swift Package Manager (SPM)**, Xcode's built-in Swift dependency manager; no third-party package manager is required for the initial build.
+1. Open `GazeTranslate.xcodeproj`, select the **GazeTranslate** scheme and an iPhone simulator, then choose **Product → Run**.
+2. Verify that the idle screen shows **Ready to start**. Tap **Start** and check for **Sample session active**, the synthetic input, and the labeled translation placeholder.
+3. Tap **Stop** and verify that the status changes to **Session stopped** and the sample clears. Tap **Start** to verify that the sample returns.
+4. While the sample is active, choose **Device → Home** in Simulator. Reopen GazeTranslate and verify that the session is stopped and the sample has cleared.
+5. In Xcode, choose **Product → Test** to run the session tests.
 
-### When the application skeleton exists
+From the repository root, list available devices and copy the UUID for a compatible iPhone simulator.
 
-1. Open `GazeTranslate.xcodeproj` in Xcode.
-2. Resolve packages; the Meta SDK package URL is `https://github.com/meta/meta-wearables-dat-ios`.
-3. Select an iPhone simulator for sample-video and pure software tests.
-4. Select a physical iPhone, set a personal bundle identifier and signing team, then follow Meta's official registration and permissions flow for the glasses.
-5. Run the tests and select either the sample source or a connected device source.
+```sh
+xcrun simctl list devices available
+```
 
-**At the moment, this repository contains project documentation only.** Follow `CODEX_START_HERE.md` for the first implementation task rather than expecting an app to build immediately.
+Replace `PASTE-SIMULATOR-UUID` with that UUID, then build and test.
 
-### Why MockDeviceKit?
+```sh
+SIMULATOR_ID='PASTE-SIMULATOR-UUID'
+xcodebuild -project GazeTranslate.xcodeproj -scheme GazeTranslate \
+  -destination "platform=iOS Simulator,id=$SIMULATOR_ID" build
+xcodebuild -project GazeTranslate.xcodeproj -scheme GazeTranslate \
+  -destination "platform=iOS Simulator,id=$SIMULATOR_ID" test
+```
 
-Meta's mock toolkit simulates wearable-device states, permissions and streaming behavior. It makes integration tests reproducible and is **not** a substitute for measuring real-world camera delay, battery drain, audio routing, or attention-gate quality on glasses.
+### Validation status
+
+All 14 checked-in XCTest cases passed using Swift 6.0.3 in Swift 5 mode on Linux in a temporary Swift package. The Swift files passed syntax parsing, the session model and its dependencies passed Swift 6 type-checking, and the Xcode project and shared scheme passed static checks. The `xcodebuild` app build, hosted tests, and manual session checks still need macOS and the iOS Simulator.
 
 ## Measurement goals (hypotheses, not promises)
 
@@ -165,12 +179,12 @@ Meta's mock toolkit simulates wearable-device states, permissions and streaming 
 
 ## Contribution / agent workflow
 
-This is initially a personal project. Development agents should read **`AGENTS.md`** and implement **one milestone at a time** from `docs/ROADMAP.md`, with tests and a concise change report. Never assume a feature is supported by a device without checking official documentation and the real hardware.
+This is initially a personal project. Follow `AGENTS.md` and work on one milestone at a time from the [roadmap](docs/ROADMAP.md). Verify device capabilities in official documentation and on the hardware.
 
 ## References
 
 - [Official Meta iOS Device Access Toolkit repository](https://github.com/meta/meta-wearables-dat-ios)
-- [Meta SDK getting started and sample applications](https://github.com/meta/meta-wearables-dat-ios/tree/main/samples)
+- [Official Meta CameraAccess sample](https://github.com/meta/meta-wearables-dat-ios/tree/main/samples/CameraAccess)
 - [Meta wearables FAQ and supported devices](https://developers.meta.com/wearables/faq/)
 - [Apple Vision documentation](https://developer.apple.com/documentation/vision)
 - [Apple Translation framework](https://developer.apple.com/documentation/translation)

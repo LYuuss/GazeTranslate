@@ -1,0 +1,361 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		900000000000000000000001 /* GazeTranslateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900000000000000000000101 /* GazeTranslateApp.swift */; };
+		900000000000000000000002 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900000000000000000000102 /* SessionView.swift */; };
+		900000000000000000000003 /* SessionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900000000000000000000103 /* SessionModel.swift */; };
+		900000000000000000000004 /* SessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900000000000000000000104 /* SessionState.swift */; };
+		900000000000000000000005 /* FrameSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900000000000000000000105 /* FrameSource.swift */; };
+		900000000000000000000006 /* SessionStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900000000000000000000106 /* SessionStateTests.swift */; };
+		900000000000000000000007 /* SessionModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900000000000000000000109 /* SessionModelTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		900000000000000000000600 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 900000000000000000000700 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 900000000000000000000501 /* GazeTranslate */;
+			remoteInfo = GazeTranslate;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		900000000000000000000101 /* GazeTranslateApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GazeTranslateApp.swift; sourceTree = "<group>"; };
+		900000000000000000000102 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
+		900000000000000000000103 /* SessionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionModel.swift; sourceTree = "<group>"; };
+		900000000000000000000104 /* SessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionState.swift; sourceTree = "<group>"; };
+		900000000000000000000105 /* FrameSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameSource.swift; sourceTree = "<group>"; };
+		900000000000000000000106 /* SessionStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStateTests.swift; sourceTree = "<group>"; };
+		900000000000000000000107 /* GazeTranslate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GazeTranslate.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		900000000000000000000108 /* GazeTranslateTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GazeTranslateTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		900000000000000000000109 /* SessionModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionModelTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		900000000000000000000301 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		900000000000000000000302 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		900000000000000000000200 = {
+			isa = PBXGroup;
+			children = (
+				900000000000000000000201 /* GazeTranslate */,
+				900000000000000000000205 /* GazeTranslateTests */,
+				900000000000000000000206 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		900000000000000000000201 /* GazeTranslate */ = {
+			isa = PBXGroup;
+			children = (
+				900000000000000000000202 /* App */,
+				900000000000000000000203 /* Domain */,
+				900000000000000000000204 /* Camera */,
+			);
+			path = GazeTranslate;
+			sourceTree = "<group>";
+		};
+		900000000000000000000202 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				900000000000000000000101 /* GazeTranslateApp.swift */,
+				900000000000000000000102 /* SessionView.swift */,
+				900000000000000000000103 /* SessionModel.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		900000000000000000000203 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				900000000000000000000104 /* SessionState.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		900000000000000000000204 /* Camera */ = {
+			isa = PBXGroup;
+			children = (
+				900000000000000000000105 /* FrameSource.swift */,
+			);
+			path = Camera;
+			sourceTree = "<group>";
+		};
+		900000000000000000000205 /* GazeTranslateTests */ = {
+			isa = PBXGroup;
+			children = (
+				900000000000000000000106 /* SessionStateTests.swift */,
+				900000000000000000000109 /* SessionModelTests.swift */,
+			);
+			path = GazeTranslateTests;
+			sourceTree = "<group>";
+		};
+		900000000000000000000206 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				900000000000000000000107 /* GazeTranslate.app */,
+				900000000000000000000108 /* GazeTranslateTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		900000000000000000000501 /* GazeTranslate */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 900000000000000000000901 /* Build configuration list for PBXNativeTarget "GazeTranslate" */;
+			buildPhases = (
+				900000000000000000000401 /* Sources */,
+				900000000000000000000301 /* Frameworks */,
+				900000000000000000000303 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GazeTranslate;
+			productName = GazeTranslate;
+			productReference = 900000000000000000000107 /* GazeTranslate.app */;
+			productType = "com.apple.product-type.application";
+		};
+		900000000000000000000502 /* GazeTranslateTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 900000000000000000000902 /* Build configuration list for PBXNativeTarget "GazeTranslateTests" */;
+			buildPhases = (
+				900000000000000000000402 /* Sources */,
+				900000000000000000000302 /* Frameworks */,
+				900000000000000000000304 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				900000000000000000000601 /* PBXTargetDependency */,
+			);
+			name = GazeTranslateTests;
+			productName = GazeTranslateTests;
+			productReference = 900000000000000000000108 /* GazeTranslateTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		900000000000000000000700 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					900000000000000000000501 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					900000000000000000000502 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 900000000000000000000501;
+					};
+				};
+			};
+			buildConfigurationList = 900000000000000000000900 /* Build configuration list for PBXProject "GazeTranslate" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 900000000000000000000200;
+			productRefGroup = 900000000000000000000206 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				900000000000000000000501 /* GazeTranslate */,
+				900000000000000000000502 /* GazeTranslateTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		900000000000000000000303 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		900000000000000000000304 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		900000000000000000000401 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				900000000000000000000001 /* GazeTranslateApp.swift in Sources */,
+				900000000000000000000002 /* SessionView.swift in Sources */,
+				900000000000000000000003 /* SessionModel.swift in Sources */,
+				900000000000000000000004 /* SessionState.swift in Sources */,
+				900000000000000000000005 /* FrameSource.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		900000000000000000000402 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				900000000000000000000006 /* SessionStateTests.swift in Sources */,
+				900000000000000000000007 /* SessionModelTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		900000000000000000000601 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 900000000000000000000501 /* GazeTranslate */;
+			targetProxy = 900000000000000000000600 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		900000000000000000000801 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		900000000000000000000802 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		900000000000000000000803 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.GazeTranslate;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		900000000000000000000804 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.GazeTranslate;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		900000000000000000000805 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.GazeTranslateTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GazeTranslate.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/GazeTranslate";
+			};
+			name = Debug;
+		};
+		900000000000000000000806 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.GazeTranslateTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GazeTranslate.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/GazeTranslate";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		900000000000000000000900 /* Build configuration list for PBXProject "GazeTranslate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				900000000000000000000801 /* Debug */,
+				900000000000000000000802 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		900000000000000000000901 /* Build configuration list for PBXNativeTarget "GazeTranslate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				900000000000000000000803 /* Debug */,
+				900000000000000000000804 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		900000000000000000000902 /* Build configuration list for PBXNativeTarget "GazeTranslateTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				900000000000000000000805 /* Debug */,
+				900000000000000000000806 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 900000000000000000000700 /* Project object */;
+}

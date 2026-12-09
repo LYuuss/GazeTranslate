@@ -4,16 +4,20 @@ Status indicators: `[ ]` not done; `[x]` validated. **Nothing below is marked co
 
 ## Milestone 0 — Runnable skeleton (first Codex task)
 
-- [ ] Inspect development environment and note macOS/Xcode availability.
+- [x] Inspect development environment and note macOS/Xcode availability.
 - [ ] Create minimal native iOS 18+ SwiftUI app and a test target; do not introduce third-party runtime dependencies.
 - [ ] Show Start/Stop controls, session status, a sample-frame/text preview area, and a placeholder result area (clearly identified as placeholder).
-- [ ] Define a minimal sample frame source contract (no actual camera integration yet), with a deterministic fixture input path for later testing.
-- [ ] Create the pure domain types necessary for future attention-gating (only those immediately exercised by tests).
-- [ ] Add basic tests for session state transitions and fixture source behavior.
-- [ ] Document exact local Xcode build/test commands discovered, relevant new files and prerequisites.
-- [ ] If Xcode isn't available, do not claim a working iOS build; create a minimal verifiable pure Swift core where possible and report the macOS verification blocker.
+- [x] Define a minimal sample frame source contract (no actual camera integration yet), with a deterministic fixture input path for later testing.
+- [x] Create the pure domain types necessary for future attention-gating (only those immediately exercised by tests).
+- [x] Add basic tests for session state transitions and fixture source behavior.
+- [x] Document exact local Xcode build/test commands discovered, relevant new files and prerequisites.
+- [x] Verify the pure Swift core on Linux and report the macOS verification blocker.
 
 **Done when:** app builds/launches on a supported iOS simulator in a verified Xcode environment; tests pass; no fictitious Meta-device or AI integration is claimed.
+
+The iOS 18+ SwiftUI app and XCTest target are implemented. Start displays an in-memory synthetic sample. The screen labels the preview and translation placeholders. Stop and backgrounding cancel the session and clear the preview. The model skips opening the source if its task was cancelled before it ran, rejects events from earlier runs, and surfaces source errors in the session status.
+
+All 14 XCTest cases passed using Swift 6.0.3 on Linux, with zero failures or skips. The Xcode build, simulator-hosted tests, and manual Start, Stop, restart, and backgrounding checks remain pending on macOS. [Development guide](../README.md#getting-started)
 
 ## Milestone 1 — AttentionGate without OCR or glasses
 
