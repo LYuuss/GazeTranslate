@@ -14,6 +14,9 @@
 		900000000000000000000005 /* FrameSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900000000000000000000105 /* FrameSource.swift */; };
 		900000000000000000000006 /* SessionStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900000000000000000000106 /* SessionStateTests.swift */; };
 		900000000000000000000007 /* SessionModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900000000000000000000109 /* SessionModelTests.swift */; };
+		900000000000000000000008 /* AttentionGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900000000000000000000110 /* AttentionGate.swift */; };
+		900000000000000000000009 /* AttentionFixtureSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900000000000000000000111 /* AttentionFixtureSource.swift */; };
+		900000000000000000000010 /* AttentionGateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900000000000000000000112 /* AttentionGateTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -36,6 +39,9 @@
 		900000000000000000000107 /* GazeTranslate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GazeTranslate.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		900000000000000000000108 /* GazeTranslateTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GazeTranslateTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		900000000000000000000109 /* SessionModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionModelTests.swift; sourceTree = "<group>"; };
+		900000000000000000000110 /* AttentionGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttentionGate.swift; sourceTree = "<group>"; };
+		900000000000000000000111 /* AttentionFixtureSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttentionFixtureSource.swift; sourceTree = "<group>"; };
+		900000000000000000000112 /* AttentionGateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttentionGateTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -89,6 +95,7 @@
 			isa = PBXGroup;
 			children = (
 				900000000000000000000104 /* SessionState.swift */,
+				900000000000000000000110 /* AttentionGate.swift */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -97,6 +104,7 @@
 			isa = PBXGroup;
 			children = (
 				900000000000000000000105 /* FrameSource.swift */,
+				900000000000000000000111 /* AttentionFixtureSource.swift */,
 			);
 			path = Camera;
 			sourceTree = "<group>";
@@ -106,6 +114,7 @@
 			children = (
 				900000000000000000000106 /* SessionStateTests.swift */,
 				900000000000000000000109 /* SessionModelTests.swift */,
+				900000000000000000000112 /* AttentionGateTests.swift */,
 			);
 			path = GazeTranslateTests;
 			sourceTree = "<group>";
@@ -221,7 +230,9 @@
 				900000000000000000000002 /* SessionView.swift in Sources */,
 				900000000000000000000003 /* SessionModel.swift in Sources */,
 				900000000000000000000004 /* SessionState.swift in Sources */,
+				900000000000000000000008 /* AttentionGate.swift in Sources */,
 				900000000000000000000005 /* FrameSource.swift in Sources */,
+				900000000000000000000009 /* AttentionFixtureSource.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -231,6 +242,7 @@
 			files = (
 				900000000000000000000006 /* SessionStateTests.swift in Sources */,
 				900000000000000000000007 /* SessionModelTests.swift in Sources */,
+				900000000000000000000010 /* AttentionGateTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

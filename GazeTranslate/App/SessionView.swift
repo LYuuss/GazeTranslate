@@ -3,7 +3,7 @@ import SwiftUI
 @MainActor
 struct SessionView: View {
     @Environment(\.scenePhase) private var scenePhase
-    @State private var session = SessionModel()
+    @State private var session = SessionModel(source: AttentionFixtureSource())
 
     var body: some View {
         NavigationStack {
@@ -92,6 +92,39 @@ struct SessionView: View {
             .padding()
             .frame(maxWidth: .infinity, minHeight: 132)
             .background(.quaternary, in: RoundedRectangle(cornerRadius: 16))
+            .overlay {
+                #if DEBUG
+                if let bounds = session.state.attentionCandidate?.bounds {
+                    GeometryReader { preview in
+                        let width = preview.size.width
+                        let height = preview.size.height
+                        Rectangle()
+                            .stroke(.orange, lineWidth: 2)
+                            .frame(width: CGFloat(bounds.width) * width, height: CGFloat(bounds.height) * height)
+                            .position(
+                                x: CGFloat(bounds.x + bounds.width / 2) * width,
+                                y: CGFloat(bounds.y + bounds.height / 2) * height
+                            )
+                    }
+                    .accessibilityHidden(true)
+                    .allowsHitTesting(false)
+                }
+                #endif
+            }
+
+            #if DEBUG
+            if case .running = session.state.status {
+                Text(session.state.attentionCandidate == nil
+                     ? "Head dwell debug · No candidate"
+                     : "Head dwell debug · Candidate highlighted")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                if let trigger = session.state.lastAttentionTrigger {
+                    Text("Last trigger at \(trigger.timestampMs) ms")
+                        .font(.caption)
+                }
+            }
+            #endif
         }
     }
 }

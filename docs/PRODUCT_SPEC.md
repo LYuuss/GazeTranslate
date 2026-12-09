@@ -66,6 +66,17 @@ Names are suggestions, not instructions to generate empty classes; refine contra
 - A different eligible region can be processed after the current operation finishes.
 - Require deterministic tests with injected timestamps; no sleep-based timing tests.
 
+### Milestone 1 fixture rules
+
+The gate takes upright, top-left normalized rectangles, quality scores, and source-relative monotonic milliseconds. It has no clock, SDK, OCR, or UI dependency. The fixture source paces playback for the app. Tests can pass the same recorded samples directly to the gate.
+
+- A region qualifies with positive overlap with the central 40% of each frame axis and a quality score of at least 0.7. Selection favors an eligible match to the active candidate. When a new candidate is needed, distance to the center of the configured zone ranks first, followed by quality and rectangle geometry.
+- A stable match needs intersection over union of at least 0.35 and center distance of at most 0.06 normalized units against both the previous box and the dwell anchor. The anchor prevents slow drift from counting as continuous stability. Empty detections clear the candidate, gaps over 750 ms break continuity, and invalid, duplicate, or out-of-order timestamps are ignored.
+- The 10-second cooldown starts at the fixture trigger and uses recent triggered rectangles as geometric identities. A distinct region can qualify during that window. Once the cooldown expires, a region with sufficient current dwell can trigger. A future recognition stage can distinguish different text at the same location.
+- Stop, backgrounding, and source failure reset the session's candidate, trigger history, and timestamps. The existing session run identifier rejects delayed frames after restart.
+
+These are tunable fixture defaults. Hardware data will inform calibration. Milestone 1 adds no dependencies.
+
 ## 6. MVP architecture
 
 ```text

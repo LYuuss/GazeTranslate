@@ -8,7 +8,11 @@ struct SessionState: Equatable {
     }
 
     private(set) var status: Status = .idle
+    private(set) var lastAttentionTrigger: AttentionTrigger?
     private var currentRun = 0
+    private var attentionGate = AttentionGate()
+
+    var attentionCandidate: TextRegion? { attentionGate.candidate }
 
     var isActive: Bool {
         switch status {
@@ -28,16 +32,26 @@ struct SessionState: Equatable {
 
     mutating func receive(_ frame: Frame, for run: Int) {
         guard isActive, run == currentRun else { return }
+        if let sample = frame.attentionSample, let trigger = attentionGate.process(sample) {
+            lastAttentionTrigger = trigger
+        }
         status = .running(frame)
     }
 
     mutating func fail(_ message: String, for run: Int) {
         guard isActive, run == currentRun else { return }
+        resetAttention()
         status = .failed(message)
     }
 
     mutating func stop() {
         guard isActive else { return }
+        resetAttention()
         status = .stopped
+    }
+
+    private mutating func resetAttention() {
+        attentionGate.reset()
+        lastAttentionTrigger = nil
     }
 }

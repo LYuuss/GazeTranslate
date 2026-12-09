@@ -5,8 +5,8 @@ Status indicators: `[ ]` not done; `[x]` validated. **Nothing below is marked co
 ## Milestone 0 — Runnable skeleton (first Codex task)
 
 - [x] Inspect development environment and note macOS/Xcode availability.
-- [ ] Create minimal native iOS 18+ SwiftUI app and a test target; do not introduce third-party runtime dependencies.
-- [ ] Show Start/Stop controls, session status, a sample-frame/text preview area, and a placeholder result area (clearly identified as placeholder).
+- [x] Create minimal native iOS 18+ SwiftUI app and a test target; do not introduce third-party runtime dependencies.
+- [x] Show Start/Stop controls, session status, a sample-frame/text preview area, and a placeholder result area (clearly identified as placeholder).
 - [x] Define a minimal sample frame source contract (no actual camera integration yet), with a deterministic fixture input path for later testing.
 - [x] Create the pure domain types necessary for future attention-gating (only those immediately exercised by tests).
 - [x] Add basic tests for session state transitions and fixture source behavior.
@@ -17,17 +17,19 @@ Status indicators: `[ ]` not done; `[x]` validated. **Nothing below is marked co
 
 The iOS 18+ SwiftUI app and XCTest target are implemented. Start displays an in-memory synthetic sample. The screen labels the preview and translation placeholders. Stop and backgrounding cancel the session and clear the preview. The model skips opening the source if its task was cancelled before it ran, rejects events from earlier runs, and surfaces source errors in the session status.
 
-All 14 XCTest cases passed using Swift 6.0.3 on Linux, with zero failures or skips. The Xcode build, simulator-hosted tests, and manual Start, Stop, restart, and backgrounding checks remain pending on macOS. [Development guide](../README.md#getting-started)
+All 14 Milestone 0 XCTest cases passed using Swift 6.0.3 on Linux. The maintainer subsequently confirmed a successful Xcode build and simulator validation of the app on macOS. [Development guide](../README.md#getting-started)
 
 ## Milestone 1 — AttentionGate without OCR or glasses
 
-- [ ] Add mock text rectangles with timestamps to sample fixtures.
-- [ ] Implement selection of a single central region, target association and 1,500 ms dwell.
-- [ ] Implement reset on instability and 10-second same-target cooldown.
-- [ ] Add deterministic unit tests for stable, moving, absent, switched and timestamp-disordered regions.
-- [ ] Render current candidate and trigger events in a developer overlay.
+- [x] Add mock text rectangles with timestamps to sample fixtures.
+- [x] Implement selection of a single central region, target association and 1,500 ms dwell.
+- [x] Implement reset on instability and 10-second same-target cooldown.
+- [x] Add deterministic unit tests for stable, moving, absent, switched and timestamp-disordered regions.
+- [ ] Verify the implemented candidate and trigger overlay on an iOS simulator in Debug.
 
 **Done when:** fixtures demonstrate reliably reproducible triggers and non-triggers with no real-time sleeps.
+
+The deterministic fixture tests passed on Linux, including exact dwell and cooldown boundaries, cancellations, and replay triggers at 3,000 ms and 5,000 ms. All 26 XCTest cases passed. The Milestone 1 Xcode build, hosted tests, and visual overlay checks remain pending on macOS. [Development guide](../README.md#getting-started)
 
 ## Milestone 2 — Apple Vision detection/recognition
 
