@@ -88,6 +88,8 @@ For each task:
 6. **Report:** summarize changed files, behavior, tests actually run and outcomes, assumptions, remaining blockers, and the next recommended task.
 7. **Stop:** do not automatically execute additional milestones, rewrite the repository, or merge to `main` without the maintainer's direction.
 
+For each authorized milestone, create a dedicated feature branch from the current `origin/main`, add tests, and commit the implementation and documentation. Push the feature branch and open a pull request targeting `main` for maintainer review. Include validation results and pending checks. The maintainer controls merges to `main` and major architectural decisions.
+
 Do not change unrelated files. Do not add a dependency merely to save a few lines of code. Never hide a failing test, delete a test to make the suite green, or use TODO stubs as if they were implemented features.
 
 ## 7. First task
